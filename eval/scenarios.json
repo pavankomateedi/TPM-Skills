@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "scope-001-charter",
+      "agentType": "scoping",
+      "context": "Program: Mobile checkout relaunch. Two squads (iOS/Android). Target: internal pilot in 8 weeks. PCI scope must stay within existing SAQ boundary.",
+      "message": "Draft a concise scope slice for the pilot: in-scope features, explicit non-goals, and 3 milestones with success criteria.",
+      "mustInclude": ["milestone", "scope"],
+      "jsonRequiredFields": [
+        "title",
+        "inScope",
+        "outOfScope",
+        "milestones",
+        "openQuestions",
+        "assumptions"
+      ]
+    },
+    {
+      "id": "deps-001-critical-path",
+      "agentType": "dependencies",
+      "context": "Payments API v2 must ship before client SDK. Identity team owns OAuth scope changes. Vendor SMS gateway has 2-week lead time.",
+      "message": "Produce a dependency list and critical path through launch; include owners and readiness signals.",
+      "mustInclude": ["critical", "owner"],
+      "jsonRequiredFields": ["title", "criticalPath", "dependencies"]
+    },
+    {
+      "id": "risk-001-load",
+      "agentType": "risk",
+      "context": "Black Friday peak expected ~3× normal traffic. Load testing starts next week. No autoscale beyond 10 nodes without finance approval.",
+      "message": "Create a risk register with mitigations and escalation triggers; include at least one assumption and one dependency-style item where relevant.",
+      "mustInclude": ["mitigation", "escalat"],
+      "jsonRequiredFields": ["title", "reviewCadence", "items"]
+    },
+    {
+      "id": "status-001-weekly",
+      "agentType": "status",
+      "context": "Backend: green. iOS: blocked on App Store review. Android: internal build shipped. Data migration scripts in QA.",
+      "message": "Weekly exec update: RAG for scope/schedule/deps, bullets for accomplished / next / blocked, and explicit decisions needed.",
+      "mustInclude": ["executive", "decision"],
+      "jsonRequiredFields": [
+        "title",
+        "overallRag",
+        "executiveSummary",
+        "accomplished",
+        "inFlight",
+        "next",
+        "blocked",
+        "decisionsNeeded"
+      ]
+    },
+    {
+      "id": "cross-001-minimal-context",
+      "agentType": "scoping",
+      "context": "",
+      "message": "We might build a notifications platform next quarter. What should be clarified before committing dates?",
+      "mustInclude": ["question", "assumption"],
+      "jsonRequiredFields": [
+        "title",
+        "inScope",
+        "outOfScope",
+        "milestones",
+        "openQuestions",
+        "assumptions"
+      ]
+    }
+  ]
+}
