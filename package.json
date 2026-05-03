@@ -1,0 +1,16 @@
+{
+  "name": "tpm-skills-agents",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "dev": "concurrently -n api,web \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:api": "pnpm --filter @tpm/api run dev",
+    "dev:web": "pnpm --filter @tpm/web run dev",
+    "db:push": "pnpm --filter @tpm/api exec drizzle-kit push",
+    "purge:expired": "pnpm --filter @tpm/api run purge:expired"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
